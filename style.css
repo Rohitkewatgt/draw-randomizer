@@ -1,0 +1,2982 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #101216;
+    color: #ffffff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+
+/* =========================
+   APP
+========================= */
+
+.app {
+    width: 100%;
+    max-width: 900px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.app-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.app-header h1 {
+    font-size: 32px;
+    letter-spacing: 4px;
+}
+
+.app-header p {
+    margin-top: 8px;
+    color: #9da3ad;
+    font-size: 15px;
+}
+
+
+/* =========================
+   SETUP PANEL
+========================= */
+
+.setup-panel {
+    position: relative;
+
+    background: #181b21;
+
+    border: 1px solid #2c313a;
+    border-radius: 14px;
+
+    padding: 30px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================
+   TOURNAMENT NAME
+========================= */
+
+.tournament-name-section {
+    margin-bottom: 30px;
+}
+
+.tournament-name-section label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    color: #c7ccd4;
+}
+
+.tournament-name-section input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #343a45;
+    border-radius: 8px;
+
+    background: #101216;
+    color: #ffffff;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.tournament-name-section input:focus {
+    border-color: #6d7685;
+}
+
+
+/* =========================
+   PARTICIPANTS
+========================= */
+
+.participants-section {
+    margin-bottom: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+}
+
+.section-header span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #858c98;
+    font-size: 13px;
+}
+
+
+/* =========================
+   PARTICIPANT LIST
+========================= */
+
+.participant-list {
+    min-height: 180px;
+    max-height: 350px;
+
+    overflow-y: auto;
+
+    border: 1px solid #2c313a;
+    border-radius: 10px;
+
+    background: #101216;
+}
+
+.empty-message {
+    height: 180px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #656c77;
+    font-size: 14px;
+}
+
+
+/* =========================
+   PARTICIPANT ROW
+========================= */
+
+.participant-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 15px;
+
+    border-bottom: 1px solid #252a32;
+}
+
+.participant-row:last-child {
+    border-bottom: none;
+}
+
+.participant-number {
+    width: 35px;
+
+    color: #666d78;
+    font-size: 13px;
+}
+
+.participant-name {
+    flex: 1;
+
+    font-size: 15px;
+}
+
+.remove-participant {
+    border: none;
+    background: transparent;
+
+    color: #858c98;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    padding: 3px 7px;
+}
+
+.remove-participant:hover {
+    color: #ff5c5c;
+}
+
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.participant-actions {
+    display: flex;
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.participant-actions button {
+    padding: 10px 15px;
+
+    border: 1px solid #343a45;
+    border-radius: 8px;
+
+    background: #20242b;
+    color: #ffffff;
+
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+.participant-actions button:hover {
+    background: #292e37;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.setup-footer {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid #2c313a;
+}
+
+#setup-status {
+    color: #858c98;
+    font-size: 13px;
+}
+
+
+#start-tournament-btn {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #111318;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#start-tournament-btn:hover:not(:disabled) {
+    background: #dfe3e8;
+}
+
+#start-tournament-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .setup-panel {
+        padding: 20px;
+    }
+
+    .app-header h1 {
+        font-size: 25px;
+        letter-spacing: 3px;
+    }
+
+    .setup-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #start-tournament-btn {
+        width: 100%;
+    }
+
+}
+
+/* =========================
+   ADD PARTICIPANT MODAL
+========================= */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+
+/* Dark background */
+
+.modal-backdrop {
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, .65);
+
+    pointer-events: none;
+}
+
+
+/* Modal box */
+
+.modal-content {
+    position: relative;
+
+    width: min(90%, 450px);
+
+    background: #181b21;
+
+    border: 1px solid #343a45;
+    border-radius: 12px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,.55);
+
+    overflow: hidden;
+
+    z-index: 1;
+
+    pointer-events: auto;
+}
+
+/* Header */
+
+.modal-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 22px;
+
+    border-bottom: 1px solid #2c313a;
+}
+
+.modal-header h2 {
+    font-size: 19px;
+}
+
+
+.modal-close {
+    border: none;
+
+    background: transparent;
+
+    color: #858c98;
+
+    font-size: 26px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    padding: 2px 5px;
+}
+
+.modal-close:hover {
+    color: #ffffff;
+}
+
+
+/* Body */
+
+.modal-body {
+    padding: 22px;
+}
+
+.modal-body label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #c7ccd4;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.modal-body input {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    background: #101216;
+
+    border: 1px solid #343a45;
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.modal-body input:focus {
+    border-color: #7b8492;
+}
+
+
+/* Error message */
+
+.participant-error {
+    min-height: 18px;
+
+    margin-top: 8px;
+
+    color: #ff6b6b;
+
+    font-size: 13px;
+}
+
+
+/* Footer */
+
+.modal-footer {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding: 16px 22px;
+
+    border-top: 1px solid #2c313a;
+}
+
+.modal-footer button {
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    position: relative;
+
+    z-index: 3;
+
+    pointer-events: auto;
+
+    touch-action: manipulation;
+}
+
+/* Cancel */
+
+.modal-cancel {
+    background: #20242b;
+
+    border: 1px solid #343a45;
+
+    color: #ffffff;
+}
+
+.modal-cancel:hover {
+    background: #292e37;
+}
+
+
+/* Confirm */
+
+.modal-confirm {
+    background: #ffffff;
+
+    border: 1px solid #ffffff;
+
+    color: #111318;
+
+    font-weight: bold;
+}
+
+.modal-confirm:hover {
+    background: #dfe3e8;
+}
+
+/* =========================
+   IMPORT MODAL
+========================= */
+
+.import-modal-content {
+    width: min(92%, 700px);
+    max-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+.modal-subtitle {
+    margin-top: 5px;
+
+    color: #858c98;
+    font-size: 12px;
+}
+
+
+/* Import body */
+
+.import-body {
+    padding: 22px;
+
+    overflow-y: auto;
+}
+
+
+/* Import options */
+
+.import-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.import-option label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #c7ccd4;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+.import-option select {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    border: 1px solid #343a45;
+    border-radius: 8px;
+
+    background: #101216;
+    color: #ffffff;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+
+.import-option select:focus {
+    border-color: #7b8492;
+}
+
+
+/* Summary */
+
+.import-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+
+.import-summary > div {
+    padding: 13px;
+
+    background: #101216;
+
+    border: 1px solid #2c313a;
+    border-radius: 8px;
+
+    text-align: center;
+}
+
+
+.import-summary strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-size: 20px;
+}
+
+
+.import-summary span {
+    color: #858c98;
+
+    font-size: 11px;
+}
+
+
+/* Preview */
+
+.import-preview-section {
+    border: 1px solid #2c313a;
+    border-radius: 9px;
+
+    overflow: hidden;
+}
+
+
+.import-preview-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 14px;
+
+    background: #20242b;
+
+    border-bottom: 1px solid #2c313a;
+}
+
+
+.import-preview-header h3 {
+    font-size: 14px;
+}
+
+
+.import-preview-header span {
+    color: #858c98;
+
+    font-size: 11px;
+}
+
+
+.import-preview {
+    max-height: 240px;
+
+    overflow-y: auto;
+}
+
+
+.import-preview-row {
+    display: flex;
+    align-items: center;
+
+    padding: 10px 14px;
+
+    border-bottom: 1px solid #252a32;
+
+    font-size: 14px;
+}
+
+
+.import-preview-row:last-child {
+    border-bottom: none;
+}
+
+
+.import-preview-number {
+    width: 40px;
+
+    color: #666d78;
+
+    font-size: 12px;
+}
+
+
+.import-preview-name {
+    flex: 1;
+}
+
+
+.import-preview-empty {
+    padding: 30px;
+
+    text-align: center;
+
+    color: #656c77;
+
+    font-size: 13px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .import-options {
+        grid-template-columns: 1fr;
+    }
+
+    .import-summary {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .import-summary > div {
+        padding: 10px 5px;
+    }
+
+    .import-summary strong {
+        font-size: 17px;
+    }
+
+    .jar-instruction-desktop {
+    display: none;
+}
+
+.jar-instruction-mobile {
+    display: inline;
+}
+
+.jar-draw-arrow {
+    font-size: 20px;
+}
+
+}
+
+
+/* ==========================================
+   TOURNAMENT SCREEN
+========================================== */
+
+.tournament-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    overflow-y: auto;
+
+    padding: 40px 30px;
+
+    background: #101216;
+    color: #ffffff;
+}
+
+
+.tournament-container {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+}
+
+
+.tournament-header {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    margin-bottom: 28px;
+}
+
+.tournament-header > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tournament-title {
+    margin: 0;
+
+    font-size: clamp(26px, 4vw, 42px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+.tournament-name {
+    margin-top: 8px;
+
+    color: #858c98;
+    font-size: 15px;
+}
+
+
+/* Statistics */
+
+.tournament-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+
+.tournament-stat {
+    padding: 18px;
+
+    border: 1px solid #2c313a;
+    border-radius: 10px;
+
+    background: #191c22;
+}
+
+
+.tournament-stat-value {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 26px;
+    font-weight: bold;
+}
+
+
+.tournament-stat-label {
+    color: #858c98;
+
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* Participant panel */
+
+.tournament-panel {
+    overflow: hidden;
+
+    border: 1px solid #2c313a;
+    border-radius: 12px;
+
+    background: #191c22;
+}
+
+
+.tournament-panel-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 20px;
+
+    border-bottom: 1px solid #2c313a;
+}
+
+
+.tournament-panel-header h2 {
+    margin: 0;
+
+    font-size: 18px;
+}
+
+
+.tournament-panel-header span {
+    color: #858c98;
+
+    font-size: 12px;
+}
+
+
+/* Participant rows */
+
+.tournament-participant-list {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.tournament-participant-row {
+    display: grid;
+
+    grid-template-columns: 55px minmax(0, 1fr) 130px 120px;
+    align-items: center;
+
+    min-height: 60px;
+
+    padding: 0 20px;
+
+    border-bottom: 1px solid #252a32;
+}
+
+
+.tournament-participant-row:last-child {
+    border-bottom: none;
+}
+
+
+.tournament-participant-number {
+    color: #666d78;
+
+    font-size: 12px;
+}
+
+
+.tournament-participant-name {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-weight: 500;
+}
+
+
+/* Status */
+
+.tournament-status {
+    justify-self: start;
+
+    padding: 5px 9px;
+
+    border-radius: 5px;
+
+    background: #242932;
+
+    color: #aeb5c0;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 0.8px;
+}
+
+
+.tournament-status.active {
+    color: #ffffff;
+}
+
+
+.tournament-status.drawn {
+    color: #aeb5c0;
+}
+
+
+.tournament-status.disqualified {
+    color: #777d87;
+
+    text-decoration: line-through;
+}
+
+
+/* Actions */
+
+.tournament-action {
+    justify-self: end;
+
+    padding: 7px 11px;
+
+    border: 1px solid #343a45;
+    border-radius: 6px;
+
+    background: transparent;
+    color: #aeb5c0;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+
+.tournament-action:hover {
+    background: #252a32;
+    color: #ffffff;
+}
+
+
+.tournament-action:disabled {
+    opacity: 0.35;
+
+    cursor: default;
+}
+
+
+/* Empty state */
+
+.tournament-empty {
+    padding: 45px 20px;
+
+    text-align: center;
+
+    color: #656c77;
+
+    font-size: 14px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .tournament-screen {
+        padding: 25px 15px;
+    }
+
+    .tournament-participant-row {
+        grid-template-columns: 35px minmax(0, 1fr) auto auto;
+        column-gap: 8px;
+        padding: 0 12px;
+    }
+
+    .tournament-status {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        margin-right: 0;
+    }
+
+    .tournament-action {
+        grid-column: 4;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+}
+
+/* ==========================================
+   JAR DRAW SCREEN
+   ========================================== */
+
+.jar-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #0f1013;
+    overflow: hidden;
+
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.jar-container {
+    width: min(1100px, 100%);
+    height: min(760px, 100%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   JAR HEADER
+   ========================================== */
+
+.jar-header {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    margin-bottom: 4px;
+}
+
+.jar-top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.jar-title {
+    margin: 0;
+
+    font-size: clamp(20px, 2.2vw, 30px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.jar-tournament-name {
+    color: #8d98aa;
+
+    font-size: 14px;
+    text-align: center;
+
+    margin-top: 14px;
+    margin-bottom: 4px;
+}
+
+
+/* ==========================================
+   JAR AREA
+   ========================================== */
+
+.jar-stage {
+    flex: 1;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 0;
+
+    padding: 12px 0 20px;
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   FORTUNE CYLINDER
+   ========================================== */
+
+.jar {
+    position: relative;
+
+    width: min(520px, 52vw);
+    height: min(660px, 72vh);
+
+    min-width: 340px;
+    min-height: 440px;
+
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    touch-action: manipulation;
+
+        -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+
+.fortune-cylinder {
+    position: relative;
+z-index: 2;
+    
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+
+    -webkit-tap-highlight-color: transparent;
+
+    filter:
+        drop-shadow(
+            0 24px 25px rgba(0, 0, 0, 0.48)
+        );
+
+    transform-origin: center center;
+}
+
+
+/* ==========================================
+   CYLINDER DRAW ANIMATION
+   ========================================== */
+
+.fortune-cylinder.drawing {
+    animation: cylinderDrawShake 900ms ease-in-out;
+}
+
+
+@keyframes cylinderDrawShake {
+
+    0% {
+        transform:
+            translateX(0)
+            rotate(0deg);
+    }
+
+    10% {
+        transform:
+            translateX(-7px)
+            rotate(-1.5deg);
+    }
+
+    20% {
+        transform:
+            translateX(7px)
+            rotate(1.5deg);
+    }
+
+    30% {
+        transform:
+            translateX(-8px)
+            rotate(-2deg);
+    }
+
+    40% {
+        transform:
+            translateX(8px)
+            rotate(2deg);
+    }
+
+    50% {
+        transform:
+            translateX(-6px)
+            rotate(-1.5deg);
+    }
+
+    60% {
+        transform:
+            translateX(6px)
+            rotate(1.5deg);
+    }
+
+    70% {
+        transform:
+            translateX(-4px)
+            rotate(-1deg);
+    }
+
+    80% {
+        transform:
+            translateX(4px)
+            rotate(1deg);
+    }
+
+    90% {
+        transform:
+            translateX(-2px)
+            rotate(-0.5deg);
+    }
+
+    100% {
+        transform:
+            translateX(0)
+            rotate(0deg);
+    }
+
+}
+
+/* ================================
+   DRAW SLIP
+   ================================ */
+
+.draw-slip {
+    position: absolute;
+
+    left: 57%;
+    top: 4%;
+
+    width: 36px;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transform:
+    translateY(85px)
+    rotate(0deg);
+
+    transform-origin: center bottom;
+
+    filter:
+        drop-shadow(
+            0 6px 8px rgba(0, 0, 0, 0.35)
+        );
+}
+
+.draw-slip-inner {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    pointer-events: none;
+}
+
+.draw-slip-inner img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+/* Slip emerging during the cylinder shake */
+
+.draw-slip.emerging {
+    animation:
+        drawSlipEmergence
+        900ms
+        cubic-bezier(0.2, 0.75, 0.2, 1)
+        forwards;
+}
+
+@keyframes drawSlipEmergence {
+
+    0% {
+    opacity: 0;
+
+    transform:
+        translateY(85px)
+        rotate(0deg);
+}
+
+    12% {
+        opacity: 0.35;
+    }
+
+    25% {
+        opacity: 0.75;
+    }
+
+    45% {
+        opacity: 1;
+
+        transform:
+            translateY(22px)
+            rotate(0deg);
+    }
+
+    65% {
+        transform:
+            translateY(-2px)
+            rotate(0deg);
+    }
+
+    82% {
+        transform:
+            translateY(-18px)
+            rotate(0deg);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(-28px)
+            rotate(0deg);
+    }
+}
+
+
+/* Slip is ready for the player to click */
+
+.draw-slip.ready {
+    pointer-events: auto;
+    cursor: pointer;
+
+    opacity: 1;
+
+    transform:
+        translateY(-28px)
+        rotate(0deg);
+}
+
+.draw-slip.pulling {
+    pointer-events: none;
+
+    animation:
+        drawSlipPullUp
+        650ms
+        cubic-bezier(0.35, 0, 0.15, 1)
+        forwards;
+}
+
+@keyframes drawSlipPullUp {
+    0% {
+        opacity: 1;
+
+        transform:
+            translateY(-28px)
+            rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translateY(-420px)
+            rotate(0deg);
+    }
+}
+
+/* ================================
+   DRAW PARTICLES
+   ================================ */
+
+.draw-particles {
+    position: absolute;
+    left: 57%;
+    top: 4%;
+    width: 36px;
+    height: 100px;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.draw-particles.active {
+    opacity: 1;
+}
+
+.draw-particles::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    width: 55px;
+    height: 38px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(150, 215, 255, 0.7) 25%,
+            rgba(70, 145, 255, 0.35) 50%,
+            transparent 78%
+        );
+
+    filter: blur(7px);
+
+    animation:
+        drawParticleCloud
+        220ms
+        ease-in-out
+        infinite alternate;
+}
+
+@keyframes drawParticleCloud {
+    from {
+        transform:
+            translate(-50%, -50%)
+            scale(0.75);
+        opacity: 0.65;
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            scale(1.25);
+        opacity: 1;
+    }
+}
+
+.draw-particle {
+    position: absolute;
+    left: 50%;
+    top: 18px;
+
+    width: var(--particle-size);
+    height: var(--particle-size);
+
+    border-radius: 50%;
+
+    background: var(--particle-color);
+
+    box-shadow:
+        0 0 5px var(--particle-color),
+        0 0 10px var(--particle-color);
+
+    animation:
+        drawParticleBurst
+        700ms
+        cubic-bezier(0.15, 0.7, 0.25, 1)
+        var(--particle-delay)
+        infinite;
+}
+
+@keyframes drawParticleBurst {
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            scale(0.15);
+    }
+
+    12% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+    45% {
+        opacity: 0.95;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--particle-x)),
+                calc(-50% + var(--particle-y))
+            )
+            scale(0);
+    }
+}
+
+/* ==========================================
+   DRAW INSTRUCTION
+   ========================================== */
+
+.jar-draw-overlay {
+    position: absolute;
+
+    left: 50%;
+    top: calc(100% + -30px);
+
+    transform: translateX(-50%);
+
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 2px;
+
+    padding: 0;
+
+    background: none;
+    border: none;
+
+    color: #ffffff;
+
+    font-size: clamp(12px, 1.4vw, 16px);
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+    text-align: center;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    backdrop-filter: none;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Arrow pointing toward the cylinder / slip */
+
+.jar-draw-arrow {
+    display: block;
+
+    font-size: 22px;
+    line-height: 1;
+
+    font-weight: 400;
+}
+
+
+/* Desktop instruction */
+
+.jar-instruction-desktop {
+    display: inline;
+}
+
+
+/* Mobile instruction */
+
+.jar-instruction-mobile {
+    display: none;
+}
+
+
+/* Hidden during the draw */
+
+.jar-draw-overlay.hidden {
+    opacity: 0;
+
+    transform:
+        translateX(-50%)
+        translateY(6px);
+}
+
+.jar-control-button {
+    padding: 10px 18px;
+
+    border: 1px solid #30343d;
+    border-radius: 6px;
+
+    background: #181b20;
+    color: #c8ced8;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.jar-control-button:hover {
+    background: #20242b;
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-height: 700px) {
+
+    .jar-screen {
+        padding: 12px 20px;
+    }
+
+    .jar-header {
+        margin-bottom: 2px;
+    }
+
+    .jar {
+    width: min(390px, 45vw);
+    height: min(520px, 66vh);
+}
+
+    .jar-status {
+        min-height: 20px;
+    }
+
+    .jar-result {
+        min-height: 28px;
+        font-size: 18px;
+    }
+
+    .jar-controls {
+        margin-top: 4px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .jar-screen {
+        padding: 14px;
+    }
+
+    .jar-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .jar-title {
+        font-size: clamp(18px, 5vw, 24px);
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+    }
+
+    .jar-top-controls {
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .jar-control-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .jar-tournament-name {
+        margin-top: 14px;
+        text-align: center;
+    }
+
+    .jar {
+        width: min(300px, 70vw);
+        height: min(380px, 60vh);
+    }
+
+    .jar-draw-overlay {
+        padding: 10px 16px;
+        font-size: 11px;
+    }
+
+}
+
+/* ==========================================
+   SETUP PARTICIPANT LIST LIMIT
+   ========================================== */
+
+#participant-list {
+    max-height: 220px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Keep the scrollbar unobtrusive */
+#participant-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#participant-list::-webkit-scrollbar-thumb {
+    background: #3a3f49;
+    border-radius: 10px;
+}
+
+#participant-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ==========================================
+   RESULT SLIP
+   ========================================== */
+
+.result-overlay {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    z-index: 2000;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(8, 10, 14, 0.92);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+.result-overlay.hidden {
+    display: none;
+}
+
+
+/* ==========================================
+   RESULT SLIP ASSEMBLY
+   ========================================== */
+
+.result-slip {
+    --slip-width: 100px;
+
+    position: relative;
+
+    width:
+        calc(
+            var(--slip-width)
+            +
+            var(--slip-width) * 1994 / 174
+        );
+
+    height:
+        calc(
+            var(--slip-width) * 905 / 174
+        );
+
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   ORIGINAL VERTICAL SLIP
+   ========================================== */
+
+.result-slip-column {
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: var(--slip-width);
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Dragon artwork */
+
+.result-slip-head {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+
+/* Divider */
+
+.result-slip-divider {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+
+/* Wooden section */
+
+.result-slip-wood {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+.result-slip.center-drop {
+    transform:
+        translate(
+            calc(
+                var(--slip-width) * 1994 / 174 / 2
+            ),
+            -60vh
+        );
+
+    animation:
+        resultSlipCenterDrop
+        600ms
+        cubic-bezier(0.2, 0.75, 0.2, 1)
+        forwards;
+}
+
+@keyframes resultSlipCenterDrop {
+
+    0% {
+        transform:
+            translate(
+                calc(
+                    var(--slip-width) * 1994 / 174 / 2
+                ),
+                -60vh
+            );
+    }
+
+    100% {
+        transform:
+            translate(
+                calc(
+                    var(--slip-width) * 1994 / 174 / 2
+                ),
+                0
+            );
+    }
+}
+
+/* ==========================================
+   RESULT SLIP OPENING
+   ========================================== */
+
+.result-slip {
+        --slip-open-distance: 500px;
+    --nameplate-open-distance: 500px;
+
+    --slip-open-duration: 700ms;
+    --nameplate-open-duration: 700ms;
+
+    --slip-open-easing:
+        cubic-bezier(0.2, 0.75, 0.2, 1);
+
+    --nameplate-open-easing:
+        cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+
+/* Move the original vertical slip left */
+
+.result-slip.opening .result-slip-column {
+    animation:
+        resultSlipColumnOpen
+        var(--slip-open-duration)
+        var(--slip-open-easing)
+        forwards;
+}
+
+
+/* The nameplate follows the moving origin,
+   then reveals itself toward the right */
+
+.result-slip.opening .result-slip-nameplate {
+    animation:
+        resultSlipNameplateOpen
+        var(--nameplate-open-duration)
+        var(--nameplate-open-easing)
+        forwards;
+}
+
+
+/* ==========================================
+   SLIP MOVEMENT
+   ========================================== */
+
+@keyframes resultSlipColumnOpen {
+
+    0% {
+        transform:
+            translateX(0);
+    }
+
+    100% {
+        transform:
+            translateX(
+                calc(
+                    var(--slip-open-distance) * -1
+                )
+            );
+    }
+}
+
+/* ==========================================
+   RESULT CLOSE INSTRUCTION
+   ========================================== */
+
+.result-close-instruction {
+    position: absolute;
+
+    left: 50%;
+    bottom: 32px;
+
+    transform: translateX(-50%);
+
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+    text-align: center;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transition:
+        opacity 300ms ease;
+}
+
+.result-close-instruction.visible {
+    opacity: 1;
+}
+
+/* ==========================================
+   NAMEPLATE EMERGENCE
+   ========================================== */
+
+@keyframes resultSlipNameplateOpen {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(0);
+
+        clip-path:
+            inset(
+                0 100% 0 0
+            );
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateX(
+                calc(
+                    var(--slip-open-distance) * -1
+                )
+            );
+
+        clip-path:
+            inset(
+                0 0 0 0
+            );
+    }
+}
+
+/* ==========================================
+   HORIZONTAL NAMEPLATE
+   ========================================== */
+
+.result-slip-nameplate {
+
+    position: absolute;
+
+    left: var(--slip-width);
+
+    top:
+        calc(
+            var(--slip-width)
+            * (528 + 63)
+            / 174
+        );
+
+    width:
+        calc(
+            var(--slip-width)
+            * 1994
+            / 174
+        );
+
+    height: auto;
+
+    display: block;
+
+    opacity: 0;
+}
+
+.result-slip.opening .result-player-name {
+    animation:
+        resultPlayerNameOpen
+        var(--nameplate-open-duration)
+        var(--nameplate-open-easing)
+        forwards;
+}
+
+@keyframes resultPlayerNameOpen {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(-50%)
+            translateX(0);
+    }
+
+    35% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(-50%)
+            translateX(
+                calc(
+                    var(--slip-open-distance) * -1
+                )
+            );
+    }
+}
+
+/* ==========================================
+   PLAYER NAME
+   ========================================== */
+
+.result-player-name {
+
+    position: absolute;
+
+    /*
+       Start inside the nameplate rather
+       than inside the original wood section.
+    */
+
+    left:
+        calc(
+            var(--slip-width)
+            +
+            var(--slip-width)
+            * 300
+            / 174
+        );
+
+    top:
+        calc(
+            var(--slip-width)
+            * (528 + 63)
+            / 174
+            +
+            var(--slip-width)
+            * 314
+            / 174
+            / 2
+        );
+
+    transform: translateY(-50%);
+
+    width:
+        calc(
+            var(--slip-width)
+            * 1450
+            / 174
+        );
+
+    color: #172033;
+
+    font-size: clamp(20px, 3vw, 42px);
+
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    text-shadow:
+        0 1px 1px rgba(255, 255, 255, 0.35);
+
+            opacity: 0;
+
+    transition:
+        opacity 300ms ease;
+
+}
+
+.result-player-name.visible {
+    opacity: 1;
+}
+
+/* ==========================================
+   HISTORY PANEL
+   ========================================== */
+
+.history-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(8, 10, 14, 0.92);
+
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.history-panel.hidden {
+    display: none;
+}
+
+.history-panel-content {
+    position: relative;
+
+    width: min(700px, 90vw);
+    height: min(650px, 85vh);
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+
+    padding: 24px;
+
+    background: rgba(18, 22, 32, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.history-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    margin-bottom: 20px;
+}
+
+.history-panel-header h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+}
+
+.history-list {
+    flex: 1;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding-right: 6px;
+}
+
+.history-row {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr);
+
+    align-items: center;
+
+    min-height: 50px;
+
+    padding: 0 16px;
+
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+}
+
+.history-number {
+    color: rgba(255, 255, 255, 0.5);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+.history-player {
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.history-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    color: rgba(255, 255, 255, 0.45);
+
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-align: center;
+}
+
+.history-panel-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    margin-top: 20px;
+}
+
+.history-reset-button {
+    padding: 10px 16px;
+
+    border: 1px solid rgba(255, 80, 80, 0.35);
+    border-radius: 8px;
+
+    background: rgba(160, 40, 40, 0.18);
+
+    color: rgba(255, 150, 150, 0.95);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.history-reset-button:hover {
+    background: rgba(180, 50, 50, 0.3);
+    border-color: rgba(255, 100, 100, 0.55);
+}
+
+/* ==========================================
+   CONFIRMATION MODAL
+   ========================================== */
+
+.confirmation-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: rgba(8, 10, 14, 0.78);
+
+    backdrop-filter: blur(4px);
+}
+
+.confirmation-modal.hidden {
+    display: none;
+}
+
+.confirmation-modal-box {
+    width: min(420px, 90vw);
+
+    padding: 26px;
+
+    box-sizing: border-box;
+
+    background: rgba(20, 24, 34, 0.98);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.confirmation-modal-title {
+    margin-bottom: 12px;
+
+    color: #ffffff;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+.confirmation-modal-message {
+    color: rgba(255, 255, 255, 0.72);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.confirmation-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 24px;
+}
+
+.confirmation-button {
+    padding: 10px 16px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.confirmation-cancel {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    background: rgba(255, 255, 255, 0.05);
+
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.confirmation-cancel:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.confirmation-confirm {
+    border: 1px solid rgba(255, 80, 80, 0.35);
+
+    background: rgba(160, 40, 40, 0.2);
+
+    color: rgba(255, 150, 150, 0.95);
+}
+
+.confirmation-confirm:hover {
+    background: rgba(180, 50, 50, 0.3);
+}
+
+/* ==========================================
+   ROUND INDICATOR
+   ========================================== */
+
+.jar-round-indicator {
+    margin-top: 6px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.16em;
+    text-align: center;
+
+    opacity: 0.7;
+}
+
+
+/* ==========================================
+   ROUND TRANSITION
+   ========================================== */
+
+.round-transition {
+    position: fixed;
+    inset: 0;
+
+    z-index: 2500;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(8, 10, 14, 0.88);
+
+    opacity: 1;
+
+    transition:
+        opacity 300ms ease;
+}
+
+.round-transition.hidden {
+    display: none;
+}
+
+.round-transition.fade-out {
+    opacity: 0;
+}
+
+.round-transition-content {
+    text-align: center;
+
+    transform: translateY(0);
+
+    animation:
+        roundTransitionIn
+        450ms
+        cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.round-transition-title {
+    color: #ffffff;
+
+    font-size: clamp(32px, 7vw, 64px);
+    font-weight: 700;
+
+    letter-spacing: 0.16em;
+}
+
+.round-transition-subtitle {
+    margin-top: 10px;
+
+    color: #8d98aa;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 0.18em;
+}
+
+@keyframes roundTransitionIn {
+    0% {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================
+   ROUND HISTORY
+   ========================================== */
+
+.history-round {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-round + .history-round {
+    margin-top: 18px;
+}
+
+.history-round-header {
+    padding: 6px 4px;
+
+    color: #8d98aa;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.14em;
+}
+
+/* ==========================================
+   HELP / USER MANUAL
+   ========================================== */
+
+.help-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 2900;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    box-sizing: border-box;
+}
+
+.help-modal.hidden {
+    display: none;
+}
+
+.help-modal-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background:
+        rgba(8, 10, 14, 0.92);
+
+    backdrop-filter: blur(4px);
+}
+
+.help-modal-content {
+    position: relative;
+
+    z-index: 1;
+
+    width: min(760px, 92vw);
+    height: min(760px, 88vh);
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+
+    background:
+        rgba(18, 22, 32, 0.98);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.55);
+
+    overflow: hidden;
+}
+
+.help-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 24px 24px 18px;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    flex-shrink: 0;
+}
+
+.help-modal-header h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+}
+
+.help-modal-header p {
+    margin: 7px 0 0;
+
+    color: #8d98aa;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.help-close-button {
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 8px;
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+    color: #ffffff;
+
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.help-close-button:hover {
+    background:
+        rgba(255, 255, 255, 0.10);
+}
+
+.help-modal-body {
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 24px;
+
+    box-sizing: border-box;
+}
+
+.help-section {
+    padding-bottom: 24px;
+}
+
+.help-section + .help-section {
+    padding-top: 20px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.06);
+}
+
+.help-section h3 {
+    margin: 0 0 10px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+.help-section p {
+    margin: 0 0 10px;
+
+    color: #b8c0ce;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.help-section p:last-child {
+    margin-bottom: 0;
+}
+
+.help-section ul {
+    margin: 10px 0 0;
+
+    padding-left: 20px;
+
+    color: #b8c0ce;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.help-section li + li {
+    margin-top: 6px;
+}
+
+.help-section strong {
+    color: #ffffff;
+}
+
+.help-reference {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.help-reference > div {
+    display: grid;
+
+    grid-template-columns:
+        minmax(150px, 0.7fr)
+        minmax(0, 1fr);
+
+    gap: 16px;
+
+    padding: 11px 14px;
+
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 8px;
+}
+
+.help-reference > div span:first-child {
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+.help-reference > div span:last-child {
+    color: #8d98aa;
+
+    font-size: 13px;
+}
+
+
+@media (max-width: 600px) {
+
+    .help-modal {
+        padding: 14px;
+    }
+
+    .help-modal-content {
+        width: 100%;
+        height: 92vh;
+
+        border-radius: 12px;
+    }
+
+    .help-modal-header {
+        padding: 18px;
+    }
+
+    .help-modal-header h2 {
+        font-size: 17px;
+    }
+
+    .help-modal-body {
+        padding: 18px;
+    }
+
+    .help-section p,
+    .help-section ul {
+        font-size: 13px;
+    }
+
+    .help-reference > div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+
+/* ==========================================
+   SETUP HELP BUTTON
+   ========================================== */
+
+.setup-help-button {
+    position: absolute;
+
+    top: 16px;
+    right: 16px;
+
+    padding: 8px 12px;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 7px;
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.setup-help-button:hover {
+    background:
+        rgba(255, 255, 255, 0.10);
+
+    border-color:
+        rgba(255, 255, 255, 0.20);
+}
+
+@media (max-width: 600px) {
+
+    .setup-help-button {
+        top: 12px;
+        right: 12px;
+    }
+}
+
+/* ==========================================
+   DRAW SCREEN FOOTER
+   ========================================== */
+
+.jar-footer {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 20px;
+
+    box-sizing: border-box;
+
+    pointer-events: none;
+}
+
+.jar-footer .jar-control-button {
+    pointer-events: auto;
+}
+
+.jar-version {
+    color: #8d98aa;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+
+    .jar-footer {
+        bottom: 12px;
+
+        padding:
+            0 14px;
+    }
+
+    .jar-version {
+        font-size: 10px;
+    }
+}
+
+/* ==========================================
+   MOBILE RESULT SLIP SCALE
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .result-slip {
+        --slip-width: 30px;
+
+        --slip-open-distance: 170px;
+        --nameplate-open-distance: 170px;
+
+        transform: translateX(150px);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .result-close-instruction {
+        bottom: 300px;
+        font-size: 12px;
+        letter-spacing: 0.10em;
+    }
+
+}

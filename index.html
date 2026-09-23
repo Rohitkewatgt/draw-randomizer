@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Draw Randomizer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="app-header">
+            <h1>DRAW RANDOMIZER</h1>
+            <p>Tournament Setup</p>
+        </header>
+
+
+        <section class="setup-panel">
+
+            <button
+    id="setup-help-button"
+    class="setup-help-button"
+    type="button"
+>
+    HELP
+</button>
+
+            <div class="tournament-name-section">
+                <label for="tournament-name">Tournament Name</label>
+
+                <input
+                    type="text"
+                    id="tournament-name"
+                    placeholder="Enter tournament name..."
+                    autocomplete="off"
+                >
+            </div>
+
+
+            <div class="participants-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Participants</h2>
+                        <span id="participant-count">0 Participants</span>
+                    </div>
+                </div>
+
+
+                <div id="participant-list" class="participant-list">
+
+                    <div id="empty-message" class="empty-message">
+                        No participants added yet.
+                    </div>
+
+                </div>
+
+
+                <div class="participant-actions">
+
+                    <button id="add-participant-btn" type="button">
+                        + Add Participant
+                    </button>
+
+                    <button id="import-participants-btn" type="button">
+                        Import Players
+                    </button>
+
+                    <input
+                        type="file"
+                        id="participant-file"
+                        accept=".csv,.xlsx"
+                        hidden
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="setup-footer">
+
+                <span id="setup-status">
+                    Add participants to begin.
+                </span>
+
+                <button
+                    id="start-tournament-btn"
+                    type="button"
+                    disabled
+                >
+                    START TOURNAMENT
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ADD PARTICIPANT MODAL -->
+
+<div id="add-participant-modal" class="modal hidden">
+
+    <div class="modal-backdrop"></div>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Add Participant</h2>
+
+            <button
+                id="close-modal-btn"
+                class="modal-close"
+                type="button"
+                aria-label="Close"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="modal-body">
+
+            <label for="participant-name">
+                Player Name
+            </label>
+
+            <input
+                type="text"
+                id="participant-name"
+                placeholder="Enter player name..."
+                autocomplete="off"
+            >
+
+            <p id="participant-error" class="participant-error"></p>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button
+                id="cancel-modal-btn"
+                type="button"
+                class="modal-cancel"
+            >
+                Cancel
+            </button>
+
+            <button
+                id="confirm-add-btn"
+                type="button"
+                class="modal-confirm"
+            >
+                Add Participant
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- IMPORT PARTICIPANTS MODAL -->
+
+<div id="import-modal" class="modal hidden">
+
+    <div class="modal-backdrop import-backdrop"></div>
+
+    <div class="modal-content import-modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Import Players</h2>
+                <p id="import-file-name" class="modal-subtitle"></p>
+            </div>
+
+            <button
+                id="close-import-modal-btn"
+                class="modal-close"
+                type="button"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="import-body">
+
+            <div class="import-options">
+
+                <div class="import-option">
+
+                    <label for="import-sheet">
+                        Worksheet
+                    </label>
+
+                    <select id="import-sheet"></select>
+
+                </div>
+
+
+                <div class="import-option">
+
+                    <label for="import-name-column">
+                        Player Name Column
+                    </label>
+
+                    <select id="import-name-column"></select>
+
+                </div>
+
+            </div>
+
+
+            <div class="import-summary">
+
+    <div>
+        <strong id="import-valid-count">0</strong>
+        <span id="import-valid-label">players detected</span>
+    </div>
+
+    <div>
+        <strong id="import-duplicate-count">0</strong>
+        <span id="import-duplicate-label">duplicates skipped</span>
+    </div>
+
+    <div>
+        <strong id="import-invalid-count">0</strong>
+        <span id="import-invalid-label">rows ignored</span>
+    </div>
+
+</div>
+
+
+            <div class="import-preview-section">
+
+                <div class="import-preview-header">
+                    <h3>Preview</h3>
+                    <span>First 20 players</span>
+                </div>
+
+                <div
+                    id="import-preview"
+                    class="import-preview"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                id="cancel-import-btn"
+                type="button"
+                class="modal-cancel"
+            >
+                Cancel
+            </button>
+
+            <button
+                id="confirm-import-btn"
+                type="button"
+                class="modal-confirm"
+                disabled
+            >
+                Import Players
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- HELP / USER MANUAL MODAL -->
+<div
+    id="help-modal"
+    class="help-modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="help-modal-title"
+>
+    <div class="help-modal-backdrop"></div>
+
+    <div class="help-modal-content">
+
+        <header class="help-modal-header">
+
+            <div>
+                <h2 id="help-modal-title">
+                    USER MANUAL
+                </h2>
+
+                <p>
+                    Everything you need to know about Draw Randomizer.
+                </p>
+            </div>
+
+            <button
+                id="help-close-button"
+                class="help-close-button"
+                type="button"
+                aria-label="Close help"
+            >
+                ×
+            </button>
+
+        </header>
+
+
+        <div class="help-modal-body">
+
+            <section class="help-section">
+                <h3>Getting Started</h3>
+
+                <p>
+                    Draw Randomizer is a tournament drawing tool that
+                    randomly selects participants one at a time.
+                    Participants are organized into rounds so that
+                    everyone still available can be drawn once per round.
+                </p>
+            </section>
+
+
+            <section class="help-section">
+                <h3>Tournament Setup</h3>
+
+                <p>
+                    Enter a tournament name and add the participants
+                    who will take part in the draw.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Add Participant</strong> — manually add
+                        a participant to the list.
+                    </li>
+
+                    <li>
+                        <strong>Import Players</strong> — import
+                        participants from a CSV or Excel file.
+                    </li>
+
+                    <li>
+                        <strong>Start Tournament</strong> — begins the
+                        tournament once at least two participants have
+                        been added.
+                    </li>
+                </ul>
+            </section>
+
+
+            <section class="help-section">
+                <h3>Participants</h3>
+
+                <p>
+                    The participant screen shows everyone currently
+                    registered in the tournament.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Active</strong> — available to be drawn.
+                    </li>
+
+                    <li>
+                        <strong>Drawn</strong> — already selected during
+                        the current round.
+                    </li>
+
+                    <li>
+                        <strong>Disqualified</strong> — permanently
+                        unavailable for future draws.
+                    </li>
+                </ul>
+
+                <p>
+                    A participant can be disqualified from the
+                    participant management screen after confirmation.
+                </p>
+            </section>
+
+
+            <section class="help-section">
+                <h3>Drawing a Participant</h3>
+
+                <p>
+                    From the draw screen, interact with the fortune
+                    cylinder to begin a draw.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Desktop:</strong> double-click the cylinder.
+                    </li>
+
+                    <li>
+                        <strong>Mobile:</strong> double-tap the cylinder.
+                    </li>
+
+                    <li>
+                        Wait for the drawing animation to finish.
+                    </li>
+
+                    <li>
+                        Click or tap the emerging slip.
+                    </li>
+
+                    <li>
+                        The selected participant's name is revealed.
+                    </li>
+
+                    <li>
+                        Click or tap anywhere to continue.
+                    </li>
+                </ul>
+            </section>
+
+
+            <section class="help-section">
+                <h3>Rounds</h3>
+
+                <p>
+                    A round continues until every participant who was
+                    available at the beginning of that round has been
+                    drawn.
+                </p>
+
+                <p>
+                    When no active participants remain, the next round
+                    begins automatically. Participants who were drawn
+                    during the previous round become active again.
+                    Disqualified participants remain unavailable.
+                </p>
+
+                <p>
+                    The current round is displayed below the tournament
+                    name on the draw screen.
+                </p>
+            </section>
+
+
+            <section class="help-section">
+                <h3>History</h3>
+
+                <p>
+                    The History panel records every completed draw and
+                    organizes the results by round.
+                </p>
+
+                <p>
+                    Each round shows the order in which participants
+                    were drawn.
+                </p>
+
+                <p>
+                    <strong>Reset Tournament</strong> clears the draw
+                    history and returns drawn participants to the
+                    active state.
+                </p>
+            </section>
+
+
+            <section class="help-section">
+                <h3>Mobile Controls</h3>
+
+                <p>
+                    The interface automatically adapts to smaller
+                    screens.
+                </p>
+
+                <ul>
+                    <li>
+                        Double-tap the cylinder to start a draw.
+                    </li>
+
+                    <li>
+                        Tap the emerging slip to reveal the result.
+                    </li>
+
+                    <li>
+                        Tap anywhere on the result screen to continue.
+                    </li>
+
+                    <li>
+                        Scroll panels when their content is longer
+                        than the available screen space.
+                    </li>
+                </ul>
+            </section>
+
+
+            <section class="help-section">
+                <h3>Quick Reference</h3>
+
+                <div class="help-reference">
+
+                    <div>
+                        <span>DOUBLE CLICK / DOUBLE TAP</span>
+                        <span>Start a draw</span>
+                    </div>
+
+                    <div>
+                        <span>CLICK / TAP SLIP</span>
+                        <span>Reveal the participant</span>
+                    </div>
+
+                    <div>
+                        <span>CLICK ANYWHERE</span>
+                        <span>Continue after the result</span>
+                    </div>
+
+                    <div>
+                        <span>HISTORY</span>
+                        <span>View previous draws</span>
+                    </div>
+
+                    <div>
+                        <span>PARTICIPANTS</span>
+                        <span>Manage tournament participants</span>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+</div>
+
+    <!-- SheetJS - Excel/CSV file importer -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+    <!-- Application JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
