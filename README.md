@@ -66,6 +66,5 @@ Draw Randomizer was developed to make participant selection for tournaments and 
 
 **Rohit Kewat**
 
- GitHub: Rohitkewatgt
-
+GitHub: Rohitkewatgt
 LinkedIn: Rohit Kewat
