@@ -56,7 +56,7 @@ draw-randomizer/
 
 The application runs in the browser without a dedicated backend. The CSV/Excel import feature uses the SheetJS library loaded from a CDN, so an internet connection is required for that functionality.
 
-Live Demo: Draw Randomizer
+Live Demo: Draw Randomizer https://rohitkewatgt.github.io/draw-randomizer/
 
 ## Project Purpose
 
@@ -66,5 +66,6 @@ Draw Randomizer was developed to make participant selection for tournaments and 
 
 **Rohit Kewat**
 
-GitHub: Rohitkewatgt
-LinkedIn: Rohit Kewat
+GitHub: Rohitkewatgt https://github.com/Rohitkewatgt
+
+LinkedIn: Rohit Kewat https://www.linkedin.com/in/rohit-kewat-731395340
